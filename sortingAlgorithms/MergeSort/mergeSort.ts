@@ -6,11 +6,10 @@ function merge(input: number[], low: number, middle: number, high: number) {
   let spaceIndex = low;
 
   while (firstIndex <= middle && secondIndex <= high) {
-    if (input[firstIndex] < input[secondIndex]) {
-      space[spaceIndex++] = input[firstIndex++];
-    } else {
-      space[spaceIndex++] = input[secondIndex++];
-    }
+    space[spaceIndex++] =
+      input[firstIndex]! < input[secondIndex]!
+        ? input[firstIndex++]
+        : input[secondIndex++];
   }
 
   while (firstIndex <= middle) {
@@ -22,7 +21,7 @@ function merge(input: number[], low: number, middle: number, high: number) {
   }
 
   for (let index = low; index <= high; index++) {
-    input[index] = space[index];
+    input[index] = space[index]!;
   }
 }
 
@@ -35,54 +34,33 @@ function recursiveMergeSort(input: number[], low: number, high: number) {
   }
 }
 
-// draft: pending
 function iterativeMergeSort(input: number[]) {
-  const totalElements = input.length;
-  let outerIndex, innerIndex, low, high, middle;
+  const size = input.length;
+  let outerIndex = 2;
 
-  // n = no. of elements
-  // log(n) times
-  for (
-    outerIndex = 2;
-    outerIndex <= totalElements;
-    outerIndex = outerIndex * 2
-  ) {
-    // n times
+  for (outerIndex = 2; outerIndex <= size; outerIndex *= 2) {
     for (
-      // let innerIndex = 0;
-      innerIndex = 0;
-      innerIndex + outerIndex - 1 < totalElements;
-      innerIndex = innerIndex + outerIndex
+      let innerIndex = 0;
+      innerIndex + outerIndex - 1 < size;
+      innerIndex += outerIndex
     ) {
-      // const low = innerIndex;
-      low = innerIndex;
-      // const high = innerIndex + outerIndex - 1;
-      high = innerIndex + outerIndex - 1;
-      // const middle = Math.floor(low + (high - low) / 2);
-      middle = Math.floor(low + (high - low) / 2);
+      const left = innerIndex;
+      const right = innerIndex + outerIndex - 1;
 
-      merge(input, low, middle, high);
+      merge(input, left, Math.floor((left + right) / 2), right);
     }
   }
 
-  console.log(
-    `totalElements: ${totalElements}, outerIndex / 2: ${outerIndex / 2}`,
-  );
-  // check if odd no. of elements present
-  if (outerIndex / 2 < totalElements) {
-    console.log("odd there");
-    merge(input, 0, Math.floor(outerIndex / 2 - 1), totalElements - 1);
+  if (Math.floor(outerIndex / 2) < size) {
+    merge(input, 0, Math.floor(outerIndex / 2) - 1, size - 1);
   }
 }
 
 function main() {
   const input = [4, 6, 2, 5, 7, 9, 1, 3, 8, 0, 6.7];
   console.log(`Before sort: ${input.join(", ")}`);
-  console.log("length:", input.length);
-  recursiveMergeSort(input, 0, input.length - 1);
-
-  // draft: pending
-  // iterativeMergeSort(input);
+  // recursiveMergeSort(input, 0, input.length - 1);
+  iterativeMergeSort(input);
   console.log(`After sort:  ${input.join(", ")}`);
 }
 

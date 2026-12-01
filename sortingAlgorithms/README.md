@@ -13,6 +13,7 @@
 
 - Stable sorting alogrithm
 - Guaranteed worst-case performance - O(nlogn)
+- Space complexity - O(n)
 
 ##### Application
 
